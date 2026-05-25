@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { techStack } from "@/data/site";
+import { pageContent, techStack } from "@/data/site";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -13,7 +13,7 @@ export default function TechStackPage() {
         </Link>
       </Button>
       <h1 className="text-3xl font-bold tracking-tight">Tech Stack</h1>
-      <p className="mt-2 text-muted-foreground">Technologies I work with.</p>
+      <p className="mt-2 text-muted-foreground">{pageContent.techStackDescription}</p>
       <div className="mt-12 grid gap-12 sm:grid-cols-2">
         <div>
           <h2 className="mb-4 text-lg font-semibold">Frontend</h2>

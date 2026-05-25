@@ -1,17 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { galleryImages } from "@/data/site";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-
-const PLACEHOLDER_COUNT = 15;
 
 export function Gallery() {
   const [startIndex, setStartIndex] = useState(0);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const visibleCount = 5;
-  const maxStart = Math.max(0, PLACEHOLDER_COUNT - visibleCount);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const visibleCount = Math.min(5, galleryImages.length);
+  const maxStart = Math.max(0, galleryImages.length - visibleCount);
+
+  if (!galleryImages.length) {
+    return null;
+  }
 
   function prev() {
     setStartIndex((i) => (i <= 0 ? maxStart : i - 1));
@@ -27,6 +31,17 @@ export function Gallery() {
         <h2 className="mb-4 text-base font-semibold tracking-tight md:text-lg">
           Gallery
         </h2>
+        <Card className="mb-4 overflow-hidden">
+          <div className="relative aspect-[16/10] w-full bg-muted">
+            <Image
+              src={galleryImages[activeIndex].src}
+              alt={galleryImages[activeIndex].alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 768px"
+            />
+          </div>
+        </Card>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -36,9 +51,10 @@ export function Gallery() {
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <div className="grid flex-1 grid-cols-5 gap-2">
+          <div className="grid flex-1 grid-cols-4 gap-2 sm:grid-cols-5">
             {Array.from({ length: visibleCount }, (_, offset) => {
               const i = startIndex + offset;
+              const image = galleryImages[i];
               return (
                 <Card
                   key={i}
@@ -46,10 +62,16 @@ export function Gallery() {
                     "aspect-square cursor-pointer overflow-hidden transition hover:ring-2 hover:ring-primary",
                     activeIndex === i && "ring-2 ring-primary"
                   )}
-                  onClick={() => setActiveIndex(activeIndex === i ? null : i)}
+                  onClick={() => setActiveIndex(i)}
                 >
-                  <div className="flex h-full w-full items-center justify-center bg-muted text-muted-foreground">
-                    <span className="text-xs font-medium">{i + 1}</span>
+                  <div className="relative h-full w-full bg-muted">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 25vw, 120px"
+                    />
                   </div>
                 </Card>
               );

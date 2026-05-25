@@ -8,14 +8,18 @@ const AUTO_ADVANCE_DELAY_MS = 6000;
 
 export function Recommendations() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const hasRecommendations = recommendations.length > 0;
 
   useEffect(() => {
+    if (!hasRecommendations) return;
+
     const id = setInterval(() => {
       setActiveIndex((i) => (i + 1) % recommendations.length);
     }, AUTO_ADVANCE_DELAY_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [hasRecommendations]);
 
+  if (!hasRecommendations) return null;
   const rec = recommendations[activeIndex];
   if (!rec) return null;
 

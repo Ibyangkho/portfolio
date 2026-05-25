@@ -50,6 +50,8 @@ function Avatar() {
 
 export function Hero() {
   const primaryBadge = heroBadges[0];
+  const hasCalendly = Boolean(site.calendlyUrl);
+  const hasBlog = Boolean(site.blogUrl);
 
   return (
     <section className="relative bg-background pt-6 pb-4 md:pt-8 md:pb-5">
@@ -94,9 +96,7 @@ export function Hero() {
               <span>{site.location}</span>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-3">
-              <p className="text-sm text-foreground md:text-base">
-                {site.tagline.split(" \\ ").join(" \ ")}
-              </p>
+              <p className="text-sm text-foreground md:text-base">{site.tagline}</p>
               {primaryBadge && (
                 <Link
                   href={primaryBadge.href}
@@ -111,26 +111,30 @@ export function Hero() {
               )}
             </div>
             <div className="mt-1 flex w-full gap-1.5">
-              <Button asChild className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs">
-                <Link href={site.calendlyUrl} target="_blank" rel="noopener" className="flex min-w-0 items-center justify-center gap-1">
-                  <Calendar className="h-3 w-3 shrink-0" />
-                  <span className="truncate">Schedule a Call</span>
-                  <ArrowRight className="h-3 w-3 shrink-0" />
-                </Link>
-              </Button>
+              {hasCalendly && (
+                <Button asChild className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs">
+                  <Link href={site.calendlyUrl!} target="_blank" rel="noopener" className="flex min-w-0 items-center justify-center gap-1">
+                    <Calendar className="h-3 w-3 shrink-0" />
+                    <span className="truncate">Schedule a Call</span>
+                    <ArrowRight className="h-3 w-3 shrink-0" />
+                  </Link>
+                </Button>
+              )}
               <Button asChild variant="outline" className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs">
                 <Link href={`mailto:${site.email}`} className="flex min-w-0 items-center justify-center gap-1">
                   <Mail className="h-3 w-3 shrink-0" />
                   <span className="truncate">Send Email</span>
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs">
-                <Link href={site.blogUrl} target="_blank" rel="noopener" className="flex min-w-0 items-center justify-center gap-1">
-                  <BookOpen className="h-3 w-3 shrink-0" />
-                  <span className="truncate">Read my blog</span>
-                  <ArrowRight className="h-3 w-3 shrink-0" />
-                </Link>
-              </Button>
+              {hasBlog && (
+                <Button asChild variant="outline" className="h-8 min-w-0 flex-1 gap-1 px-2 text-xs">
+                  <Link href={site.blogUrl!} target="_blank" rel="noopener" className="flex min-w-0 items-center justify-center gap-1">
+                    <BookOpen className="h-3 w-3 shrink-0" />
+                    <span className="truncate">Read my blog</span>
+                    <ArrowRight className="h-3 w-3 shrink-0" />
+                  </Link>
+                </Button>
+              )}
             </div>
           </div>
         </div>

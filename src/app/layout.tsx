@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { pageContent, site } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Software Engineer",
-  description: "Full-stack software engineer portfolio",
+  title: pageContent.homeTitle,
+  description: site.description,
 };
 
 export default function RootLayout({

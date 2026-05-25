@@ -28,7 +28,7 @@ export function Certifications() {
             >
               <p className="text-sm font-semibold text-foreground">{cert.name}</p>
               <p className="mt-0.5 text-xs font-normal text-muted-foreground">
-                {cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer}
+                {cert.year ? `${cert.issuer} - ${cert.year}` : cert.issuer}
               </p>
             </Link>
           ))}

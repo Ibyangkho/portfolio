@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { certifications } from "@/data/site";
+import { certifications, pageContent } from "@/data/site";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -13,7 +13,7 @@ export default function CertificationsPage() {
         </Link>
       </Button>
       <h1 className="text-3xl font-bold tracking-tight">Certifications</h1>
-      <p className="mt-2 text-muted-foreground">Professional certifications.</p>
+      <p className="mt-2 text-muted-foreground">{pageContent.certificationsDescription}</p>
       <div className="mt-12 grid gap-4 sm:grid-cols-2">
         {certifications.map((cert) => (
           <Card key={cert.name}>
@@ -26,7 +26,7 @@ export default function CertificationsPage() {
               >
                 <h2 className="font-semibold">{cert.name}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {cert.year ? `${cert.issuer} · ${cert.year}` : cert.issuer}
+                  {cert.year ? `${cert.issuer} - ${cert.year}` : cert.issuer}
                 </p>
               </a>
             </CardContent>

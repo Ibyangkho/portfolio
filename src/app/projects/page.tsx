@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects } from "@/data/site";
+import { pageContent, projects } from "@/data/site";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -13,7 +13,7 @@ export default function ProjectsPage() {
         </Link>
       </Button>
       <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-      <p className="mt-2 text-muted-foreground">Recent work and side projects.</p>
+      <p className="mt-2 text-muted-foreground">{pageContent.projectsDescription}</p>
       <div className="mt-12 grid gap-6 sm:grid-cols-2">
         {projects.map((project) => (
           <Card key={project.name}>
